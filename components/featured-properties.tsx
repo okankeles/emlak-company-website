@@ -30,6 +30,12 @@ const properties = [
         title: "Kazı ve Temel Betonu",
         caption: "Kazı tamamlandı, temel betonu döküldü.",
       },
+      {
+        src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/avcilar_santiye_3_kaba_insaat-qMkBLwJiaRrfaQ4YIivySaUkHvwyMz.jpg",
+        title: "Kaba İnşaat",
+        caption: "Betonarme karkas tamamlandı, tuğla duvar örümü bitti.",
+        alt: "Avcılar Merkez Mahallesi kentsel dönüşüm şantiyesi - kaba inşaat aşaması",
+      },
     ],
     description:
       "Avcılar Merkez Mahallesi'nde hayata geçirdiğimiz projemizi, 6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun kapsamında, yüksek kalite ve standartlarda, yerinde dönüşüm prensibiyle titizlikle sürdürüyoruz.\n\nAlanında uzman profesyonel ekibimiz ve kalite odaklı yaklaşımımızla, kentsel dönüşüm sürecimizi güvenli, modern ve sürdürülebilir yaşam alanları oluşturma hedefiyle hız kesmeden ilerletiyoruz.",
@@ -117,7 +123,7 @@ export function FeaturedProperties({ showHeading = true }: { showHeading?: boole
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-8">
+        <div className="grid grid-cols-1 gap-8">
           {properties.map((property) => (
             <Card
               key={property.id}
@@ -174,13 +180,13 @@ export function FeaturedProperties({ showHeading = true }: { showHeading?: boole
                     Devam Ediyor
                   </span>
                 </div>
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                   {property.progressImages.map((image, index) => (
                     <article key={image.src}>
                       <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
                         <Image
                           src={image.src}
-                          alt={`Avcılar Merkez Mahallesi kentsel dönüşüm şantiyesi - ${image.title.toLocaleLowerCase("tr-TR")} aşaması`}
+                          alt={image.alt ?? `Avcılar Merkez Mahallesi kentsel dönüşüm şantiyesi - ${image.title.toLocaleLowerCase("tr-TR")} aşaması`}
                           fill
                           sizes="(min-width: 768px) 50vw, 100vw"
                           className="object-cover"
